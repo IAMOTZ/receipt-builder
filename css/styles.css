@@ -128,6 +128,28 @@
   .btn-ghost{background:transparent;color:#cfe3da;border-color:rgba(255,255,255,.22);}
   .btn-ghost:hover{background:rgba(255,255,255,.07);}
   .hint{font-size:11.5px;color:#8aa79a;margin-top:14px;line-height:1.5;}
+  .panel-footer{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:12px;
+  }
+  .panel-footer a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#9db5aa;
+    text-decoration:none;
+    transition:color .15s;
+  }
+  .panel-footer a:hover{color:#eaf1ed;}
+  .panel-footer-sep{color:#6a8578;}
+  .footer-icon{flex-shrink:0;}
 
   /* ---------- Stage ---------- */
   .stage{
