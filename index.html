@@ -15,7 +15,7 @@
   <!-- CONTROLS -->
   <aside class="controls">
     <h1>Receipt Builder</h1>
-    <p class="sub">Fill in a payment, then print or save it as a PDF. Figures are in Nigerian Naira (₦).</p>
+    <p class="sub">Fill in a payment, then print or save it as a PDF. Figures are in <span id="currencyLabel">US Dollars ($)</span>.</p>
 
     <div class="group">
       <label for="issuer">Issued by / business</label>
@@ -60,20 +60,29 @@
       </select>
     </div>
 
+    <div class="group">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="USD" selected>USD - US Dollar ($)</option>
+        <option value="GBP">GBP - British Pound (£)</option>
+        <option value="NGN">NGN - Nigerian Naira (₦)</option>
+      </select>
+    </div>
+
     <div class="group row">
       <div>
         <label for="total">Total amount due</label>
-        <div class="money-input"><input id="total" type="text" inputmode="decimal" value="250,000"></div>
+        <div class="money-input" data-symbol="$"><input id="total" type="text" inputmode="decimal" value="250,000"></div>
       </div>
       <div>
         <label for="paid">Amount paid</label>
-        <div class="money-input"><input id="paid" type="text" inputmode="decimal" value="100,000"></div>
+        <div class="money-input" data-symbol="$"><input id="paid" type="text" inputmode="decimal" value="100,000"></div>
       </div>
     </div>
 
     <div class="balance-readout owing" id="balanceReadout">
       <span class="lbl">Outstanding balance</span>
-      <span class="val" id="balanceVal">₦150,000.00</span>
+      <span class="val" id="balanceVal">$150,000.00</span>
     </div>
 
     <div class="group">
@@ -125,15 +134,15 @@
 
       <div class="r-amount">
         <div class="k">Amount received</div>
-        <div class="big" id="oPaid">₦100,000.00</div>
+        <div class="big" id="oPaid">$100,000.00</div>
         <div class="words" id="oWords"></div>
       </div>
 
       <div class="r-ledger">
-        <div class="lr"><span class="k">Total amount due</span><span class="v" id="oTotal">₦250,000.00</span></div>
-        <div class="lr"><span class="k">Amount paid</span><span class="v" id="oPaid2">₦100,000.00</span></div>
+        <div class="lr"><span class="k">Total amount due</span><span class="v" id="oTotal">$250,000.00</span></div>
+        <div class="lr"><span class="k">Amount paid</span><span class="v" id="oPaid2">$100,000.00</span></div>
         <div class="lr balance owing" id="oBalanceRow">
-          <span class="k">Outstanding balance</span><span class="v" id="oBalance">₦150,000.00</span>
+          <span class="k">Outstanding balance</span><span class="v" id="oBalance">$150,000.00</span>
         </div>
       </div>
 

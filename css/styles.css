@@ -84,7 +84,7 @@
   .money-input{position:relative;}
   .money-input input{padding-left:26px;font-family:'IBM Plex Mono',monospace;}
   .money-input::before{
-    content:"\20A6";
+    content:attr(data-symbol);
     position:absolute;
     left:11px;top:50%;
     transform:translateY(-50%);
