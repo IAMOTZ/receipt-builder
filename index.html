@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Receipt Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- CONTROLS -->
+  <aside class="controls">
+    <h1>Receipt Builder</h1>
+    <p class="sub">Fill in a payment, then print or save it as a PDF. Figures are in Nigerian Naira (₦).</p>
+
+    <div class="group">
+      <label for="issuer">Issued by / business</label>
+      <input id="issuer" type="text" value="Adaeze Ventures Ltd" autocomplete="off">
+    </div>
+
+    <div class="group">
+      <label for="contact">Contact line (optional)</label>
+      <textarea id="contact" placeholder="Phone, email or address">12 Marina Road, Lagos&#10;0801 234 5678 · hello@adaeze.ng</textarea>
+    </div>
+
+    <div class="group row">
+      <div>
+        <label for="rno">Receipt no.</label>
+        <input id="rno" type="text" value="RCP-0001" autocomplete="off">
+      </div>
+      <div>
+        <label for="rdate">Date</label>
+        <input id="rdate" type="date">
+      </div>
+    </div>
+
+    <div class="group">
+      <label for="payer">Received from</label>
+      <input id="payer" type="text" value="Chinedu Okafor" autocomplete="off">
+    </div>
+
+    <div class="group">
+      <label for="desc">Payment for</label>
+      <textarea id="desc" placeholder="What this payment covers">Interior design consultation, deposit</textarea>
+    </div>
+
+    <div class="group">
+      <label for="method">Payment method</label>
+      <select id="method">
+        <option>Cash</option>
+        <option selected>Bank Transfer</option>
+        <option>POS / Card</option>
+        <option>Cheque</option>
+        <option>Mobile Money / USSD</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="group row">
+      <div>
+        <label for="total">Total amount due</label>
+        <div class="money-input"><input id="total" type="text" inputmode="decimal" value="250,000"></div>
+      </div>
+      <div>
+        <label for="paid">Amount paid</label>
+        <div class="money-input"><input id="paid" type="text" inputmode="decimal" value="100,000"></div>
+      </div>
+    </div>
+
+    <div class="balance-readout owing" id="balanceReadout">
+      <span class="lbl">Outstanding balance</span>
+      <span class="val" id="balanceVal">₦150,000.00</span>
+    </div>
+
+    <div class="group">
+      <label>Signature</label>
+      <div class="sig-pad-wrap">
+        <canvas id="sigCanvas" width="660" height="220"></canvas>
+      </div>
+      <div class="sig-pad-actions">
+        <button class="sig-clear" id="sigClear">Clear signature</button>
+      </div>
+    </div>
+
+    <div class="actions" style="margin-top:8px;">
+      <button class="btn btn-primary" id="printBtn">Print / Save PDF</button>
+      <button class="btn btn-ghost" id="resetBtn">Reset</button>
+    </div>
+    <p class="hint">Tip: in the print dialog choose "Save as PDF" as the destination to keep a digital copy. Nothing you type is uploaded anywhere, it stays in your browser.</p>
+  </aside>
+
+  <!-- STAGE -->
+  <main class="stage">
+    <section class="receipt" id="receipt">
+      <div class="r-top">
+        <div class="r-issuer">
+          <div class="name" id="oIssuer">Adaeze Ventures Ltd</div>
+          <div class="contact" id="oContact"></div>
+        </div>
+        <div class="r-badge">
+          <div class="kicker">Payment Receipt</div>
+          <div class="rno" id="oRno">RCP-0001</div>
+          <div class="rdate" id="oDate"></div>
+        </div>
+      </div>
+
+      <div class="r-meta">
+        <div class="cell">
+          <div class="k">Received from</div>
+          <div class="v" id="oPayer">Chinedu Okafor</div>
+        </div>
+        <div class="cell">
+          <div class="k">Payment method</div>
+          <div class="v" id="oMethod">Bank Transfer</div>
+        </div>
+        <div class="cell full">
+          <div class="k">Payment for</div>
+          <div class="v" id="oDesc">Interior design consultation, deposit</div>
+        </div>
+      </div>
+
+      <div class="r-amount">
+        <div class="k">Amount received</div>
+        <div class="big" id="oPaid">₦100,000.00</div>
+        <div class="words" id="oWords"></div>
+      </div>
+
+      <div class="r-ledger">
+        <div class="lr"><span class="k">Total amount due</span><span class="v" id="oTotal">₦250,000.00</span></div>
+        <div class="lr"><span class="k">Amount paid</span><span class="v" id="oPaid2">₦100,000.00</span></div>
+        <div class="lr balance owing" id="oBalanceRow">
+          <span class="k">Outstanding balance</span><span class="v" id="oBalance">₦150,000.00</span>
+        </div>
+      </div>
+
+      <div class="r-sig-row">
+        <div class="r-sig-block">
+          <div class="sig-label">Authorised signature</div>
+          <div class="sig-img-wrap" id="oSigWrap">
+            <span class="r-sig-placeholder" id="oSigPlaceholder">Sign in the panel</span>
+            <img id="oSigImg" src="" alt="Signature" style="display:none;">
+          </div>
+          <div class="sig-name" id="oSigName"></div>
+        </div>
+      </div>
+
+      <div class="r-note">Thank you. Please retain this receipt as proof of payment.</div>
+    </section>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
