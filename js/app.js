@@ -1,5 +1,33 @@
   const $ = id => document.getElementById(id);
 
+  const CURRENCIES = {
+    USD: {
+      symbol: '$',
+      locale: 'en-US',
+      label: 'US Dollars ($)',
+      major: { one: 'dollar', other: 'dollars' },
+      minor: { one: 'cent', other: 'cents' }
+    },
+    GBP: {
+      symbol: '\u00A3',
+      locale: 'en-GB',
+      label: 'British Pounds (\u00A3)',
+      major: { one: 'pound', other: 'pounds' },
+      minor: { one: 'penny', other: 'pence' }
+    },
+    NGN: {
+      symbol: '\u20A6',
+      locale: 'en-NG',
+      label: 'Nigerian Naira (\u20A6)',
+      major: { one: 'naira', other: 'naira' },
+      minor: { one: 'kobo', other: 'kobo' }
+    }
+  };
+
+  function getCurrency(){
+    return CURRENCIES[$('currency').value] || CURRENCIES.USD;
+  }
+
   // Set today's date
   (function(){
     const d = new Date();
@@ -14,9 +42,10 @@
     return isNaN(n) ? 0 : n;
   }
 
-  // Format number as Naira
-  function naira(n){
-    return '\u20A6' + n.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+  // Format number with the active currency symbol and locale
+  function formatMoney(n){
+    const c = getCurrency();
+    return c.symbol + n.toLocaleString(c.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
   }
 
   // Format a long date
@@ -28,7 +57,7 @@
     return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   }
 
-  // Number to words (Naira and Kobo)
+  // Number to words
   const ONES = ['','one','two','three','four','five','six','seven','eight','nine','ten',
     'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
   const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
@@ -61,22 +90,36 @@
     return parts.join(', ');
   }
 
+  function unitName(forms, count){
+    return count === 1 ? forms.one : forms.other;
+  }
+
   function amountInWords(amount){
+    const c = getCurrency();
     const whole = Math.floor(amount);
-    const kobo = Math.round((amount - whole) * 100);
-    let words = intToWords(whole) + (whole === 1 ? ' naira' : ' naira');
-    if(kobo > 0){
-      words += ', ' + intToWords(kobo) + ' kobo';
+    const minor = Math.round((amount - whole) * 100);
+    let words = intToWords(whole) + ' ' + unitName(c.major, whole);
+    if(minor > 0){
+      words += ', ' + intToWords(minor) + ' ' + unitName(c.minor, minor);
     }
-    words = words.replace(/\b\w/, c => c.toUpperCase());
+    words = words.replace(/\b\w/, ch => ch.toUpperCase());
     return words + ' only';
   }
 
+  function applyCurrencyChrome(){
+    const c = getCurrency();
+    $('currencyLabel').textContent = c.label;
+    document.querySelectorAll('.money-input').forEach(el => {
+      el.setAttribute('data-symbol', c.symbol);
+    });
+  }
+
   function render(){
+    applyCurrencyChrome();
+
     const total = parseMoney($('total').value);
     const paid = parseMoney($('paid').value);
     const balance = Math.max(total - paid, 0);
-    const overpaid = paid > total;
 
     // Text fields
     $('oIssuer').textContent = $('issuer').value || 'Your business';
@@ -89,15 +132,15 @@
     $('oSigName').textContent = $('issuer').value || '';
 
     // Money fields
-    $('oPaid').textContent = naira(paid);
-    $('oPaid2').textContent = naira(paid);
-    $('oTotal').textContent = naira(total);
-    $('oBalance').textContent = naira(balance);
+    $('oPaid').textContent = formatMoney(paid);
+    $('oPaid2').textContent = formatMoney(paid);
+    $('oTotal').textContent = formatMoney(total);
+    $('oBalance').textContent = formatMoney(balance);
     $('oWords').textContent = paid > 0 ? amountInWords(paid) : '';
 
     // Balance readout (control panel)
     const ro = $('balanceReadout');
-    $('balanceVal').textContent = naira(balance);
+    $('balanceVal').textContent = formatMoney(balance);
     ro.classList.toggle('settled', balance <= 0);
     ro.classList.toggle('owing', balance > 0);
 
@@ -182,18 +225,20 @@
   // Reformat money inputs with thousands separators on blur
   function formatMoneyField(el){
     const n = parseMoney(el.value);
-    el.value = n ? n.toLocaleString('en-NG',{maximumFractionDigits:2}) : '';
+    const locale = getCurrency().locale;
+    el.value = n ? n.toLocaleString(locale,{maximumFractionDigits:2}) : '';
   }
   ['total','paid'].forEach(id=>{
     $(id).addEventListener('blur', e=>{ formatMoneyField(e.target); render(); });
   });
 
-  // Live render on any input
+  // Live render on any input / select change
   document.querySelectorAll('input,select,textarea').forEach(el=>{
     el.addEventListener('input', render);
+    el.addEventListener('change', render);
   });
 
-  // Reset
+  // Reset — leave currency selection as-is
   $('resetBtn').addEventListener('click', ()=>{
     ['issuer','contact','rno','payer','desc'].forEach(id=>$(id).value='');
     $('total').value=''; $('paid').value='';
