@@ -177,14 +177,16 @@
     const balance = Math.max(total - paid, 0);
 
     // Text fields
-    $('oIssuer').textContent = $('issuer').value || 'Your business';
+    const issuer = $('issuer').value.trim();
+    $('oIssuer').textContent = issuer;
+    $('oIssuer').hidden = !issuer;
     $('oContact').textContent = $('contact').value || '';
     $('oRno').textContent = $('rno').value || '';
     $('oDate').textContent = prettyDate($('rdate').value);
     $('oPayer').textContent = $('payer').value || '—';
     $('oMethod').textContent = $('method').value;
     $('oDesc').textContent = $('desc').value || '—';
-    $('oSigName').textContent = $('issuer').value || '';
+    $('oSigName').textContent = issuer;
 
     // Money fields
     $('oPaid').textContent = formatMoney(paid);
