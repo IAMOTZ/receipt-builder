@@ -18,6 +18,18 @@
     <p class="sub">Fill in a payment, then print or save it as a PDF. Figures are in <span id="currencyLabel">US Dollars ($)</span>.</p>
 
     <div class="group">
+      <label for="logoInput">Company logo (optional)</label>
+      <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+      <div class="logo-upload-row">
+        <button type="button" class="btn-logo-choose" id="logoChooseBtn">Choose logo</button>
+        <img id="logoPreview" class="logo-preview" src="" alt="Logo preview" hidden>
+      </div>
+      <div class="logo-upload-actions">
+        <button type="button" class="sig-clear" id="logoRemoveBtn" hidden>Remove logo</button>
+      </div>
+    </div>
+
+    <div class="group">
       <label for="issuer">Issued by / business</label>
       <input id="issuer" type="text" value="Adaeze Ventures Ltd" autocomplete="off">
     </div>
@@ -122,6 +134,9 @@
     <section class="receipt" id="receipt">
       <div class="r-top">
         <div class="r-issuer">
+          <div class="r-logo" id="oLogoWrap" hidden>
+            <img id="oLogo" src="" alt="Company logo">
+          </div>
           <div class="name" id="oIssuer">Adaeze Ventures Ltd</div>
           <div class="contact" id="oContact"></div>
         </div>

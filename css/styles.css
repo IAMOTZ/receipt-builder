@@ -178,6 +178,13 @@
     padding-bottom:20px;
     border-bottom:1px solid var(--line);
   }
+  .r-logo img{
+    max-height:48px;
+    max-width:160px;
+    object-fit:contain;
+    display:block;
+    margin-bottom:10px;
+  }
   .r-issuer .name{
     font-family:'Archivo',sans-serif;
     font-weight:800;
@@ -342,6 +349,42 @@
     color:var(--muted);
     text-align:center;
     line-height:1.5;
+  }
+
+  .logo-upload-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .btn-logo-choose{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink);
+    background:var(--field-bg);
+    border:1px solid var(--field-border);
+    border-radius:7px;
+    padding:9px 12px;
+    cursor:pointer;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .btn-logo-choose:hover{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(15,107,79,.18);
+  }
+  .logo-preview{
+    max-height:40px;
+    max-width:120px;
+    object-fit:contain;
+    background:#fff;
+    border:1px solid var(--field-border);
+    border-radius:6px;
+    padding:4px;
+  }
+  .logo-upload-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:5px;
   }
 
   .sig-pad-wrap{
