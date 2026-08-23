@@ -106,6 +106,61 @@
     return words + ' only';
   }
 
+  const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+  const LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+  let logoDataUrl = null;
+
+  function updateLogoOnReceipt(){
+    const wrap = $('oLogoWrap');
+    const img = $('oLogo');
+    const preview = $('logoPreview');
+    const removeBtn = $('logoRemoveBtn');
+
+    if(logoDataUrl){
+      img.src = logoDataUrl;
+      wrap.hidden = false;
+      preview.src = logoDataUrl;
+      preview.hidden = false;
+      removeBtn.hidden = false;
+    } else {
+      img.src = '';
+      wrap.hidden = true;
+      preview.src = '';
+      preview.hidden = true;
+      removeBtn.hidden = true;
+    }
+  }
+
+  function clearLogo(){
+    logoDataUrl = null;
+    $('logoInput').value = '';
+    updateLogoOnReceipt();
+  }
+
+  function handleLogoFile(file){
+    if(!file) return;
+    if(!LOGO_TYPES.includes(file.type)){
+      alert('Please choose a PNG, JPG, WebP, or SVG image.');
+      return;
+    }
+    if(file.size > LOGO_MAX_BYTES){
+      alert('Logo must be 2 MB or smaller.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      logoDataUrl = reader.result;
+      updateLogoOnReceipt();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  $('logoChooseBtn').addEventListener('click', () => $('logoInput').click());
+  $('logoInput').addEventListener('change', e => {
+    handleLogoFile(e.target.files && e.target.files[0]);
+  });
+  $('logoRemoveBtn').addEventListener('click', clearLogo);
+
   function applyCurrencyChrome(){
     const c = getCurrency();
     $('currencyLabel').textContent = c.label;
@@ -246,6 +301,7 @@
     $('method').selectedIndex=0;
     const d=new Date();
     $('rdate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    clearLogo();
     render();
   });
 
@@ -268,6 +324,7 @@
       + 'body{font-family:"Inter",system-ui,sans-serif;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;justify-content:center;padding:20px;}'
       + '.receipt{background:var(--paper);width:100%;max-width:560px;padding:46px 48px 40px;border-top:6px solid var(--green);}'
       + '.r-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);}'
+      + '.r-logo img{max-height:48px;max-width:160px;object-fit:contain;display:block;margin-bottom:10px;}'
       + '.r-issuer .name{font-family:"Archivo",sans-serif;font-weight:800;font-size:21px;line-height:1.1;color:var(--ink);word-break:break-word;}'
       + '.r-issuer .contact{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;white-space:pre-line;}'
       + '.r-badge{text-align:right;flex-shrink:0;}'
@@ -307,4 +364,5 @@
     pw.document.close();
   });
 
+  updateLogoOnReceipt();
   render();
